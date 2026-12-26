@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porsche in 3D, an unofficial concept</title>
+<meta name="description" content="An unofficial concept site. Scroll to bring the car down, swipe through six models, then open one, change its parts, look inside with X-ray or drive it.">
+<meta name="theme-color" content="#22040a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/touch-icon.png">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="hots"></div>
+<div id="tags" aria-hidden="true"></div>
+<header class="bar">
+  <button class="mark" type="button">Porsche</button>
+  <nav aria-label="Models"></nav>
+  <p class="note">Unofficial concept<span>, not affiliated with Porsche AG</span></p>
+  <button class="shut" type="button" hidden>Close the car</button>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="title"><h1 id="h1"></h1><p class="kind"></p></div>
+    <ul class="calls"></ul>
+    <button class="cue" type="button"><span>Scroll to bring it down</span><i aria-hidden="true"></i></button>
+  </section>
+  <section class="range" aria-label="The range" inert>
+    <div class="who"><div class="slide" aria-live="polite"><h2></h2><p class="kind"></p></div><div class="acts"><button class="go" type="button">Open the car</button><button class="run" type="button">Drive it</button></div></div>
+    <div class="oval" role="group" aria-label="Choose a model"></div>
+    <dl class="figs"></dl>
+  </section>
+  <section class="open" aria-label="The open car" inert>
+    <div class="spec"><h2 tabindex="-1"></h2><dl></dl></div>
+    <div class="side"><div class="list"><h3>Pick a part</h3><ul></ul><p class="hint">Click the car itself, or drag to turn it.</p></div><div class="panel" hidden></div></div>
+    <div class="acts"><button class="run" type="button">Drive it</button><button class="copy" type="button">Copy link</button><button class="photo" type="button">Save picture</button></div>
+  </section>
+  <section class="drive" aria-label="The drive" inert>
+    <div class="dash"><h2 tabindex="-1"></h2><p class="speed" aria-hidden="true"><b>0</b> km/h</p><dl class="laps"></dl></div>
+    <div class="pedals"><button class="stop" type="button">Brake</button><button class="gas" type="button">Hold to drive</button></div>
+    <div class="knobs"><div class="cams" role="group" aria-label="Camera"></div><button class="mute" type="button" aria-pressed="false">Sound on</button><p class="fine">The two times and the top speed are Porsche's. The rest is calculated, and the page makes the sound itself.</p></div>
+    <p class="news" aria-live="polite"></p>
+  </section>
+</main>
+<p class="load" role="status">Loading the car<span aria-hidden="true"></span></p>
+<noscript><p class="load">This site draws its cars with JavaScript. Turn it on to see them.</p></noscript>
+<div id="track" aria-hidden="true"></div>
+</body>
+</html>

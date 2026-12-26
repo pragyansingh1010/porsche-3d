@@ -1,0 +1,24 @@
+{
+  "name": "porsche-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Concept: a scroll and swipe 3D showroom for the Porsche range. Unofficial, not affiliated with Porsche AG.",
+  "scripts": {
+    "cars": "for %c in (911 taycan panamera macan cayenne 718) do node tools/build-car.mjs %c",
+    "dev": "vite --port 5911 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "puppeteer-core": "^26.3.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

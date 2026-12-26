@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite';
+import { createHash } from 'node:crypto'; import { readFileSync, readdirSync } from 'node:fs';
+const SITE = process.env.SITE || ''; // the address it will live at, such as https://example.com/porsche/ : link previews need the full one
+const cars = new URL('public/cars/', import.meta.url), stamp = createHash('md5'); for (const f of readdirSync(cars).sort()) stamp.update(readFileSync(new URL(f, cars))); const V = stamp.digest('hex').slice(0, 8); // a new car file gets a new address, so no browser keeps an old one
+const about = 'An unofficial concept. Scroll to bring the car down, swipe through six models, then open one and change its parts.';
+// web version: the wheels and the first car start loading before the program does, and shared links get a title and a picture
+const web = { name: 'web', apply: 'build', transformIndexHtml: { order: 'post', handler(html, { bundle }) {
+  const font = Object.keys(bundle || {}).find(n => n.endsWith('.woff2')), at = '<script type="module"'; if (!html.includes(at)) throw new Error('entry script not found');
+  const early = `<script>{const c=location.hash.slice(1).split('/')[0],P=window.__PRE={};for(const n of ['wheels',['911','taycan','panamera','macan','cayenne','718'].includes(c)?c:'911']){P[n]=fetch('cars/'+n+'.bin?v=${V}');P[n].catch(()=>{})}}</script>\n`;
+  const og = { 'og:type': 'website', 'og:title': 'Porsche in 3D, an unofficial concept', 'og:description': about, 'og:image': SITE ? new URL('preview.jpg', SITE).href : 'preview.jpg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': 'A red Porsche 911 in a red showroom, with its key figures around it', ...(SITE && { 'og:url': SITE }) };
+  return html.replace(at, () => early + (font ? `<link rel="preload" href="./${font}" as="font" type="font/woff2" crossorigin>\n` : '') + Object.entries(og).map(([k, v]) => `<meta property="${k}" content="${v}">\n`).join('') + '<meta name="twitter:card" content="summary_large_image">\n' + at);
+} } };
+export default defineConfig(({ command }) => ({ base: './', plugins: [web], define: command === 'build' ? { __V__: JSON.stringify(V) } : {}, server: { port: 5911, strictPort: true, hmr: false, watch: { ignored: ['**/.cache/**', '**/tools/**'] } }, build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 4000, rollupOptions: { output: { entryFileNames: 'assets/site-[hash].js', assetFileNames: f => /woff2$/.test(f.names?.[0] || f.name || '') ? 'assets/font-[hash][extname]' : 'assets/site-[hash][extname]' } } /* short names: Windows cannot copy paths over 260 characters */ } }));
